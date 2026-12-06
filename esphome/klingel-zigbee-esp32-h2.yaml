@@ -33,7 +33,8 @@
 #   -> Klingel-Eingang: GPIO12 (sauberer GPIO, rechte Stiftleiste)
 #
 # Stromversorgung: 5 V aus dem Klingel-Innenteil auf Pin "5V" + "GND".
-#   Ein Zigbee-ROUTER schläft nie (RX dauerhaft an) -> ~40-80 mA Dauerlast.
+#   Ein Zigbee-ROUTER schläft nie (RX dauerhaft an). Laut Datenblatt bis zu
+#   25 mA im Zigbee-Empfang, beim Senden mit voller Leistung kurz bis 140 mA.
 #
 # ANSCHLUSS über ein PC817-Optokopplermodul (4 Drähte am Modul):
 #   Eingangsseite:  Klingel-Signal -> IN1        Klingel-Masse -> G

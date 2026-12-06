@@ -59,9 +59,11 @@ actions:
       filename: /config/www/doorbell_snapshot.jpg
 
   # 4. Replaces the first message via the same tag - now with the picture.
-  #    attachment.url instead of image: the iOS app only evaluates
-  #    attachment.url and entity_id, there is no image parser in it. Keep the
-  #    path relative, otherwise the app won't send its credentials along.
+  #    attachment.url instead of image: on the iPhone image: would work too,
+  #    but attachment takes precedence there and allows extra options such as
+  #    content-type or lazy. The Android app only understands image: (see the
+  #    article). Keep the path relative, otherwise the app won't send its
+  #    credentials along.
   #    Do NOT set url/uri/clickAction: the app takes the first of these three
   #    and opens it; "entityId:..." is Android syntax and goes nowhere on
   #    iOS. Without these keys it falls back to entity_id and opens the
@@ -83,8 +85,12 @@ actions:
   #    interface needs a moment to re-establish its connection.
   - delay:
       milliseconds: 500
+  #    Without browser_id the popup goes to every browser registered in
+  #    browser_mod. Tablet only: uncomment the browser_id line and enter the
+  #    tablet's Browser ID from the Browser Mod panel.
   - action: browser_mod.popup
     data:
+      # browser_id: your-tablet-browser-id
       title: Front door
       timeout: 30000
       content:

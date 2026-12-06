@@ -59,9 +59,11 @@ actions:
       filename: /config/www/klingel_schnappschuss.jpg
 
   # 4. Ersetzt die erste Meldung über denselben tag - jetzt mit Bild.
-  #    attachment.url statt image: Die iOS-App wertet nur attachment.url und
-  #    entity_id aus, einen image-Parser gibt es dort nicht. Der Pfad muss
-  #    relativ bleiben, sonst schickt die App keine Anmeldedaten mit.
+  #    attachment.url statt image: Auf dem iPhone würde image: auch reichen,
+  #    attachment hat dort aber Vorrang und erlaubt Zusatzoptionen wie
+  #    content-type oder lazy. Die Android-App kennt nur image: (siehe Artikel).
+  #    Der Pfad muss relativ bleiben, sonst schickt die App keine
+  #    Anmeldedaten mit.
   #    KEIN url/uri/clickAction setzen: Die App nimmt den ersten dieser drei
   #    Werte und öffnet ihn; "entityId:..." ist Android-Syntax und läuft auf
   #    iOS ins Leere. Ohne diese Keys fällt sie auf entity_id zurück und
@@ -83,8 +85,12 @@ actions:
   #    braucht einen Moment für ihre Verbindung.
   - delay:
       milliseconds: 500
+  #    Ohne browser_id geht das Popup an alle in browser_mod registrierten
+  #    Browser. Nur aufs Tablet: browser_id-Zeile einkommentieren und die
+  #    Browser-ID des Tablets aus dem Browser-Mod-Panel eintragen.
   - action: browser_mod.popup
     data:
+      # browser_id: eure-tablet-browser-id
       title: Haustür
       timeout: 30000
       content:

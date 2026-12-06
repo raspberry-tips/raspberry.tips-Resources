@@ -35,7 +35,8 @@
 #   -> Doorbell input: GPIO12 (a clean GPIO, right-hand pin header)
 #
 # Power: 5 V from the doorbell's indoor unit to the "5V" and "GND" pins.
-#   A Zigbee ROUTER never sleeps (RX is always on) -> ~40-80 mA continuous load.
+#   A Zigbee ROUTER never sleeps (RX is always on). Per the datasheet up to
+#   25 mA while receiving Zigbee, briefly up to 140 mA when transmitting at full power.
 #
 # WIRING via a PC817 optocoupler module (4 wires on the module):
 #   Input side:   doorbell signal -> IN1      doorbell ground -> G
