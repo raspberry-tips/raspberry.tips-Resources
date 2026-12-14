@@ -74,4 +74,4 @@ actions:
               - action: notify.mobile_app_euer_iphone
                 data:
                   title: Schon erledigt
-                  message: "Die Tablette wurde bereits am {{ as_timestamp(states('input_datetime.tablette_zuletzt_genommen')) | timestamp_custom('%d.%m. um %H:%M') }} Uhr genommen."
+                  message: "Die Tablette wurde bereits am {{ state_attr('input_datetime.tablette_zuletzt_genommen','timestamp') | timestamp_custom('%d.%m. um %H:%M') }} Uhr genommen."
