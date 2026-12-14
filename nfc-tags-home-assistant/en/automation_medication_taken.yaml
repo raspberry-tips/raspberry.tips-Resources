@@ -74,4 +74,4 @@ actions:
               - action: notify.mobile_app_your_iphone
                 data:
                   title: Already done
-                  message: "Already taken on {{ as_timestamp(states('input_datetime.pill_last_taken')) | timestamp_custom('%d %b at %H:%M') }}."
+                  message: "Already taken on {{ state_attr('input_datetime.pill_last_taken','timestamp') | timestamp_custom('%d %b at %H:%M') }}."
